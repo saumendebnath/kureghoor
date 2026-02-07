@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কূঁড়েঘর - অনলাইন ভূমি সেবা</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;500;700&display=swap');
+        
+        body { font-family: 'Hind Siliguri', sans-serif; margin: 0; padding: 0; background-color: #f0f2f5; color: #333; }
+        
+        /* হেডার ডিজাইন */
+        header { 
+            background: linear-gradient(135deg, #004d00, #2e8b57); 
+            color: white; 
+            padding: 40px 10px; 
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* লোগো এবং নাম পাশাপাশি রাখার জন্য */
+        .brand-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap; /* মোবাইলে যাতে ভেঙে নিচে আসে */
+            margin-bottom: 10px;
+        }
+
+        .logo { 
+            width: 100px; 
+            height: 100px; 
+            border-radius: 50%; 
+            border: 4px solid #fff; 
+            box-shadow: 0 0 15px rgba(255,255,255,0.3);
+            object-fit: cover;
+            background-color: white;
+        }
+        
+        header h1 { 
+            margin: 0; 
+            font-size: 3.5rem; 
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5); 
+            line-height: 1.1;
+        }
+        
+        header p { 
+            font-size: 1.2rem; 
+            margin: 5px 0; 
+            font-weight: 300; 
+            opacity: 0.9; 
+        }
+
+        /* সেবার ব্যানার */
+        .service-banner { 
+            background: #ffc107; 
+            color: #000; 
+            padding: 15px; 
+            font-size: 1.8rem; 
+            font-weight: 700; 
+            margin: 0 0 30px 0; 
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1); 
+            text-align: center;
+        }
+        
+        /* মেনু বাটন */
+        .menu-container { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 15px; 
+            padding: 20px; 
+            max-width: 600px; 
+            margin: auto; 
+        }
+        
+        .btn { 
+            width: 100%; 
+            padding: 20px; 
+            font-size: 1.3rem; 
+            border: none; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            font-weight: bold; 
+            text-decoration: none; 
+            display: block; 
+            box-sizing: border-box;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .btn-main { background: white; color: #1e7e34; border: 2px solid #1e7e34; }
+        .btn-main:hover { background: #1e7e34; color: white; transform: translateY(-3px); }
+        .btn-call { background: #d32f2f; color: white; border: none; }
+
+        /* মোডাল (পপ-আপ) */
+        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); overflow-y: auto; }
+        .modal-content { background: white; margin: 5% auto; padding: 25px; width: 85%; max-width: 500px; border-radius: 15px; text-align: left; position: relative; animation: slideDown 0.4s; }
+        
+        @keyframes slideDown { from {top: -100px; opacity: 0;} to {top: 0; opacity: 1;} }
+
+        .close { float: right; font-size: 35px; font-weight: bold; cursor: pointer; color: #ff0000; line-height: 20px; }
+        
+        input { width: 100%; padding: 15px; margin: 10px 0; border: 2px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 1rem; }
+        
+        /* বিকাশ বক্স */
+        .bkash-box { 
+            background: #e2136e; 
+            color: white; 
+            padding: 15px; 
+            border-radius: 10px; 
+            margin-bottom: 20px; 
+            text-align: center; 
+            font-size: 1.1rem;
+        }
+        .bkash-btn { 
+            background: white; 
+            color: #e2136e; 
+            padding: 8px 15px; 
+            display: inline-block; 
+            text-decoration: none; 
+            border-radius: 5px; 
+            font-weight: bold; 
+            margin-top: 10px; 
+            font-size: 0.9rem;
+        }
+        
+        /* হোয়াটসঅ্যাপ বাটন */
+        .wa-btn { 
+            background: #25d366; 
+            color: white; 
+            border: none; 
+            width: 100%; 
+            padding: 15px; 
+            border-radius: 8px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            font-size: 1.2rem; 
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        footer { 
+            background: #222; 
+            color: #ccc; 
+            padding: 40px 20px; 
+            margin-top: 50px; 
+            text-align: center;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        footer a { color: #ffc107; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="brand-box">
+            <img src="https://github.com/saumendebnath/Kureghor-/blob/main/LOGO.jpg?raw=true" alt="Kureghor Logo" class="logo">
+            <h1>কূঁড়েঘর</h1>
+        </div>
+        <p>ডুমুরিয়া বাস স্ট্যান্ড, ডুমুরিয়া বাজার, খুলনা</p>
+    </div>
+</header>
+
+<div class="service-banner">অনলাইন ভূমি সেবা</div>
+
+<div class="menu-container">
+    <button class="btn btn-main" onclick="openModal('mutation')">১. মিউটেশন (নামজারি)</button>
+    <button class="btn btn-main" onclick="openModal('khotiyan')">২. অনলাইন খতিয়ান</button>
+    <button class="btn btn-main" onclick="openModal('certified')">৩. সার্টিফাইড খতিয়ান</button>
+    <button class="btn btn-main" onclick="openModal('tax')">৪. ভূমি উন্নয়ন কর</button>
+    <a href="tel:01400307744" class="btn btn-call">৫. দলিল লেখা (কল করুন)</a>
+</div>
+
+<div id="mutation" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('mutation')">&times;</span>
+        <h2 style="color: #1e7e34;">মিউটেশন আবেদন</h2>
+        
+        <div class="bkash-box">
+            <strong>১নং: ফি ৫০০ টাকা</strong> <br> 
+            বিকাশ (পার্সোনাল): <strong>০১৪০০৩০৭৭৪৪</strong> <br>
+            <a href="tel:*247#" class="bkash-btn">সেন্ড মানি করতে ডায়াল করুন</a>
+        </div>
+        
+        <label><strong>২নং: তথ্য জমা দিন</strong></label>
+        <input type="text" id="m_trx" placeholder="বিকাশ TrxID দিন">
+        <p style="font-size: 14px; color: #666; background: #f9f9f9; padding: 10px; border-radius: 5px;">
+            ⚠️ <strong>নোটিশ:</strong> প্রয়োজনীয় কাগজপত্রের স্ক্যান কপি এই বাটন চাপার পর হোয়াটসঅ্যাপে পাঠাবেন।
+        </p>
+        <button class="wa-btn" onclick="sendWA('মিউটেশন আবেদন। TrxID: ' + document.getElementById('m_trx').value + '। (কাগজপত্র দিচ্ছি...)')">
+            হোয়াটসঅ্যাপে জমা দিন 
+        </button>
+    </div>
+</div>
+
+<div id="khotiyan" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('khotiyan')">&times;</span>
+        <h2 style="color: #1e7e34;">অনলাইন খতিয়ান</h2>
+        <div class="bkash-box">
+            ফি: ১৫০ টাকা | বিকাশ: ০১৪০০৩০৭৭৪৪ <br>
+            <a href="tel:*247#" class="bkash-btn">সেন্ড মানি করুন</a>
+        </div>
+        <input type="text" id="k_mouza" placeholder="মৌজার নাম">
+        <input type="text" id="k_no" placeholder="খতিয়ান নাম্বার">
+        <input type="text" id="k_trx" placeholder="বিকাশ TrxID">
+        <button class="wa-btn" onclick="sendWA('অনলাইন খতিয়ান। মৌজা: ' + document.getElementById('k_mouza').value + ', খতিয়ান: ' + document.getElementById('k_no').value + ', TrxID: ' + document.getElementById('k_trx').value)">
+            হোয়াটসঅ্যাপে পাঠান
+        </button>
+    </div>
+</div>
+
+<div id="certified" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('certified')">&times;</span>
+        <h2 style="color: #1e7e34;">সার্টিফাইড খতিয়ান</h2>
+        <div class="bkash-box">
+            ফি: ৩০০ টাকা | বিকাশ: ০১৪০০৩০৭৭৪৪ <br>
+            <a href="tel:*247#" class="bkash-btn">সেন্ড মানি করুন</a>
+        </div>
+        <input type="text" id="c_mouza" placeholder="মৌজার নাম">
+        <input type="text" id="c_no" placeholder="খতিয়ান নাম্বার">
+        <input type="text" id="c_trx" placeholder="বিকাশ TrxID">
+        <button class="wa-btn" onclick="sendWA('সার্টিফাইড খতিয়ান। মৌজা: ' + document.getElementById('c_mouza').value + ', খতিয়ান: ' + document.getElementById('c_no').value + ', TrxID: ' + document.getElementById('c_trx').value)">
+            হোয়াটসঅ্যাপে পাঠান
+        </button>
+    </div>
+</div>
+
+<div id="tax" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('tax')">&times;</span>
+        <h2 style="color: #1e7e34;">ভূমি উন্নয়ন কর</h2>
+        <p>আপনার করের পরিমাণ জানতে তথ্য দিন:</p>
+        <input type="text" id="t_mouza" placeholder="মৌজার নাম">
+        <input type="text" id="t_phone" placeholder="নিবন্ধীত মোবাইল নাম্বার">
+        <button class="wa-btn" onclick="sendWA('ভূমি উন্নয়ন কর। মৌজা: ' + document.getElementById('t_mouza').value + ', নিবন্ধীত মোবাইল: ' + document.getElementById('t_phone').value)">
+            হোয়াটসঅ্যাপে পাঠান
+        </button>
+    </div>
+</div>
+
+<footer>
+    <h3 style="color: #fff; margin-bottom: 10px;">হেল্প লাইন</h3>
+    যে কোনো প্রয়োজনে যোগাযোগ করুন:<br>
+    📞 মোবাইল: <a href="tel:01400307744">০১৪০০৩০৭৭৪৪</a><br>
+    📧 ইমেইল: <a href="mailto:saumen.net@gmail.com">saumen.net@gmail.com</a><br><br>
+    &copy; ২০২৬ কূঁড়েঘর। সর্বস্বত্ব সংরক্ষিত।
+</footer>
+
+<script>
+    // মোডাল ওপেন করা
+    function openModal(id) { 
+        document.getElementById(id).style.display = "block"; 
+    }
+    // মোডাল বন্ধ করা
+    function closeModal(id) { 
+        document.getElementById(id).style.display = "none"; 
+    }
+    // হোয়াটসঅ্যাপে মেসেজ পাঠানো
+    function sendWA(msg) {
+        var phone = "8801400307744";
+        var url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+        window.open(url, '_blank');
+    }
+    // মোডালের বাইরে ক্লিক করলে বন্ধ হবে
+    window.onclick = function(event) {
+        if (event.target.className === 'modal') { 
+            event.target.style.display = "none"; 
+        }
+    }
+</script>
+
+</body>
+</html>
